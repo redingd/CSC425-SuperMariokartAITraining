@@ -1,15 +1,18 @@
 #pragma once
 #include <string>
-#include "scoring.h"
 
 namespace CsvLogger {
-    // Call once at the start of main()
-    void init(const std::string& file_path);
+    // Initializes a unique CSV file per AI process (e.g., "smk_telemetry_ai0.csv")
+    void init(int ai_id, const std::string& base_name = "smk_telemetry");
 
-    // Call from any AI instance/thread at the end of an episode
-    void logEpisode(int run_id, int agent_id, int episode_num,
-                    const std::string& track, scoring& scorer, double epsilon);
+    // Logs a completed race or timeout event from AIgorithm
+    void logRace(int ai_id, int race_num, int final_score, int race_score_delta,
+                 double score_per_sec, int elapsed_sec, int laps, int coins,
+                 bool timed_out, const std::string& weights_snapshot = "");
 
-    // Optional: call cleanly before main() exits
+    // Logs periodic feedback intervals (e.g., every 300 frames in aiFeedback)
+    void logFeedback(int ai_id, int frame_count, int current_score,
+                     int score_change, double score_per_sec);
+
     void close();
 }
