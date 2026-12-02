@@ -1,0 +1,35 @@
+Gemini Advice on how to implement the CsvLogger files into the matrix files
+
+To load the weights back into your neural network when starting a new run, add a small setter method to theMatrix.h / theMatrix.cpp:
+
+In theMatrix.h :
+C++
+
+void loadBiasWeights(const std::vector<float>& l1,
+                     const std::vector<float>& l2,
+                     const std::vector<float>& l3,
+                     const std::vector<float>& out,
+                     const std::vector<float>& bias);
+
+In theMatrix.cpp:
+C++
+
+void theMatrix::loadBiasWeights(const vector<float>& l1,
+                                const vector<float>& l2,
+                                const vector<float>& l3,
+                                const vector<float>& out,
+                                const vector<float>& bias) {
+    if (l1.size() == toL1.size())             toL1 = l1;
+    if (l2.size() == toL2.size())             toL2 = l2;
+    if (l3.size() == toL3.size())             toL3 = l3;
+    if (out.size() == toOut.size())           toOut = out;
+    if (bias.size() == buttonBias.size())     buttonBias = bias;
+}
+
+Example Usage (e.g., in AIgorithm constructor or startup):
+C++
+
+CsvLogger::SavedWeights best = CsvLogger::getBestWeights();
+if (best.valid) {
+    myNueralNetwork.loadBiasWeights(best.toL1, best.toL2, best.toL3, best.toOut, best.buttonBias);
+}
