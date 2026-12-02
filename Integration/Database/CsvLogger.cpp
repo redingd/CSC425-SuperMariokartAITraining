@@ -33,7 +33,7 @@ namespace CsvLogger {
         }
     }
 
-    void logRace(int ai_id, int race_num, int final_score, int race_score_delta,
+    void logRace(int ai_id, int tack_num, int final_score, int track_score,
                  double score_per_sec, int elapsed_sec, int laps, int coins,
                  bool timed_out, const std::string& weights_snapshot) {
         if (!file.is_open()) return;
