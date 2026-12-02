@@ -14,6 +14,11 @@ The SNES9x emulator is used to run the game.
 
   Emulator download link: https://www.emulator-zone.com/snes/snes9x
 
+# How to Set Up and Run the Project
+ 1. Download the SNES9x emulator (see external resources for download link).
+ 2. Download the contents of this GitHub repository.
+This section is a work in progress.
+
 ## Resources Used for Research/Reference
 Google Gemini chatbot was used to help plan the project; we used it to lay out steps and different approaches we could take to building our AI.
 
@@ -24,6 +29,3 @@ Further information on how Whidden's project runs and was made can be found here
 Another project that trains a PPO agent to play Super Mariokart, written in Python instead of C++, was used as a reference. The repository of that project can be found here: https://github.com/arvganesh/super-mario-kart-ppo.git
 
 stanley.ec02.pdf is also used as a research resource.
-
-# How to Set Up and Run the Project
-This section is a work in progress.
