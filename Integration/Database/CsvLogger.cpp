@@ -7,7 +7,7 @@
 namespace {
     std::ofstream file;
 
-    // Replaces newlines in theMatrix::getBiasWeights() so the entire weight string fits cleanly in one CSV cell
+    // Strips newlines from theMatrix::getBiasWeights() so the weights stay in one CSV cell
     std::string sanitizeForCsv(std::string text) {
         std::replace(text.begin(), text.end(), '\n', ' ');
         std::replace(text.begin(), text.end(), '\r', ' ');
@@ -17,10 +17,7 @@ namespace {
 
 namespace CsvLogger {
 
-    void init(int ai_id, const std::string& base_name) {
-        // Gives each process its own file so multiple SMKAI.exe instances don't lock each other out
-        std::string file_path = base_name + "_ai" + std::to_string(ai_id) + ".csv";
-
+    void init(const std::string& file_path) {
         bool write_header = !std::filesystem::exists(file_path) ||
                             std::filesystem::file_size(file_path) == 0;
 
