@@ -25,5 +25,5 @@ Another project that trains a PPO agent to play Super Mariokart, written in Pyth
 
 stanley.ec02.pdf is also used as a research resource.
 
-## How to Set Up and Run the Project
+# How to Set Up and Run the Project
 This section is a work in progress.
