@@ -10,10 +10,6 @@ namespace CsvLogger {
                  double score_per_sec, int elapsed_sec, int laps, int coins,
                  bool timed_out, const std::string& weights_snapshot = "");
 
-    // Logs periodic feedback intervals (every 300 frames in aiFeedback)
-    void logFeedback(int ai_id, int frame_count, int current_score,
-                     int score_change, double score_per_sec);
-
     // Call once before main() exits
     void close();
 }
