@@ -1,19 +1,25 @@
 #include "CsvLogger.h"
 #include <fstream>
-#include <mutex>
 #include <filesystem>
 #include <stdexcept>
+#include <algorithm>
 
 namespace {
-    // Internal state hidden from other .cpp files
     std::ofstream file;
-    std::mutex log_mutex;
+
+    // Replaces newlines in theMatrix::getBiasWeights() so the entire weight string fits cleanly in one CSV cell
+    std::string sanitizeForCsv(std::string text) {
+        std::replace(text.begin(), text.end(), '\n', ' ');
+        std::replace(text.begin(), text.end(), '\r', ' ');
+        return "\"" + text + "\"";
+    }
 }
 
 namespace CsvLogger {
 
-    void init(const std::string& file_path) {
-        std::lock_guard<std::mutex> lock(log_mutex);
+    void init(int ai_id, const std::string& base_name) {
+        // Gives each process its own file so multiple SMKAI.exe instances don't lock each other out
+        std::string file_path = base_name + "_ai" + std::to_string(ai_id) + ".csv";
 
         bool write_header = !std::filesystem::exists(file_path) ||
                             std::filesystem::file_size(file_path) == 0;
@@ -24,44 +30,46 @@ namespace CsvLogger {
         }
 
         if (write_header) {
-            file << "run_id,agent_id,episode_num,track,final_score,"
-                 << "checkpoints_fwd,laps_completed,best_lap_place,"
-                 << "checkpoints_bwd,coins_lost,item_hits,"
-                 << "fell_off_map,spin_outs,collisions,total_steps,epsilon\n";
+            file << "event_type,ai_id,race_or_frame,total_score,score_delta,"
+                 << "score_per_sec,elapsed_sec,laps,coins,timed_out,weights_and_bias\n";
             file.flush();
         }
     }
 
-    void logEpisode(int run_id, int agent_id, int episode_num,
-                    const std::string& track, scoring& scorer, double epsilon) {
-        double final_score = scorer.getScore();
-        const EpisodeStats& s = scorer.getStats();
-        int best_place = (s.lapsCompleted > 0) ? s.bestLapPlace : -1;
-
-        std::lock_guard<std::mutex> lock(log_mutex);
+    void logRace(int ai_id, int race_num, int final_score, int race_score_delta,
+                 double score_per_sec, int elapsed_sec, int laps, int coins,
+                 bool timed_out, const std::string& weights_snapshot) {
         if (!file.is_open()) return;
 
-        file << run_id << ","
-             << agent_id << ","
-             << episode_num << ","
-             << track << ","
+        file << "RACE_END,"
+             << ai_id << ","
+             << race_num << ","
              << final_score << ","
-             << s.checkpointsForward << ","
-             << s.lapsCompleted << ","
-             << best_place << ","
-             << s.checkpointsBackward << ","
-             << s.coinsLost << ","
-             << s.itemHits << ","
-             << s.fellOffMap << ","
-             << s.spinOuts << ","
-             << s.collisions << ","
-             << s.totalSteps << ","
-             << epsilon << "\n";
+             << race_score_delta << ","
+             << score_per_sec << ","
+             << elapsed_sec << ","
+             << laps << ","
+             << coins << ","
+             << (timed_out ? 1 : 0) << ","
+             << sanitizeForCsv(weights_snapshot) << "\n";
+        file.flush();
+    }
+
+    void logFeedback(int ai_id, int frame_count, int current_score,
+                     int score_change, double score_per_sec) {
+        if (!file.is_open()) return;
+
+        file << "FEEDBACK,"
+             << ai_id << ","
+             << frame_count << ","
+             << current_score << ","
+             << score_change << ","
+             << score_per_sec << ","
+             << "0,0,0,0,\"\"\n";
         file.flush();
     }
 
     void close() {
-        std::lock_guard<std::mutex> lock(log_mutex);
         if (file.is_open()) {
             file.flush();
             file.close();
