@@ -16,8 +16,10 @@ The SNES9x emulator is used to run the game.
 
 # How to Set Up and Run the Project
  1. Download the SNES9x emulator (see external resources for download link).
+    
  2. Download the contents of this GitHub repository.
-This section is a work in progress.
+    
+This section is a work in progress and is incomplete.
 
 ## Resources Used for Research/Reference
 Google Gemini chatbot was used to help plan the project; we used it to lay out steps and different approaches we could take to building our AI.
