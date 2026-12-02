@@ -27,7 +27,7 @@ namespace CsvLogger {
         }
 
         if (write_header) {
-            file << "event_type,ai_id,race_or_frame,total_score,score_delta,"
+            file << "ai_id,race_num,total_score,score_delta,"
                  << "score_per_sec,elapsed_sec,laps,coins,timed_out,weights_and_bias\n";
             file.flush();
         }
@@ -38,8 +38,7 @@ namespace CsvLogger {
                  bool timed_out, const std::string& weights_snapshot) {
         if (!file.is_open()) return;
 
-        file << "RACE_END,"
-             << ai_id << ","
+        file << ai_id << ","
              << race_num << ","
              << final_score << ","
              << race_score_delta << ","
@@ -49,20 +48,6 @@ namespace CsvLogger {
              << coins << ","
              << (timed_out ? 1 : 0) << ","
              << sanitizeForCsv(weights_snapshot) << "\n";
-        file.flush();
-    }
-
-    void logFeedback(int ai_id, int frame_count, int current_score,
-                     int score_change, double score_per_sec) {
-        if (!file.is_open()) return;
-
-        file << "FEEDBACK,"
-             << ai_id << ","
-             << frame_count << ","
-             << current_score << ","
-             << score_change << ","
-             << score_per_sec << ","
-             << "0,0,0,0,\"\"\n";
         file.flush();
     }
 
