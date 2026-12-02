@@ -17,7 +17,7 @@ The SNES9x emulator is used to run the game.
 ## Resources Used for Research/Reference
 Google Gemini chatbot was used to help plan the project; we used it to lay out steps and different approaches we could take to building our AI.
 
-All contents of the Base Code folder are taken from https://github.com/PWhiddy/PokemonRedExperiments.git ; This folder (and the project it's taken from) is used as inspiration for how we plan to build our own repository for our project.
+Peter Whidden's projct on training AI to play Pokemon Red was used as inspiration for how we plan to build our own repository for our project. His project's GitHub repository can be found here: **https://github.com/PWhiddy/PokemonRedExperiments.git**
 
 Further information on how the above project runs and was made can be found here: https://youtu.be/DcYLT37ImBY?si=DxQH7USIPTWupoFl
 
