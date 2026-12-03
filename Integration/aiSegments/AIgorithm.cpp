@@ -34,15 +34,17 @@ bool AIgorithm::inARace(uint8_t* raceFinder) {
 					" and I'm in a Race!" << endl;
 			}
 			raceState = currentState;
+			lap = 0;
 			return true;
 		}
 		else if (raceState == 132) { //When Race Ends
 			raceState = currentState;
-			//Need Update Lap Function
+			//Need Update Pass/Fail Race Function
 			return false;
 		}
 		raceState = currentState;
-		//Need Update Lap Function
+		lap++;
+		myScore.completedLap(raceFinder[0x1040]);
 	}
 	return !(raceState == 0 || raceState == 133); //Not Open Menu or Autopilot
 }
@@ -98,8 +100,8 @@ void AIgorithm::updates(uint8_t* rostrum) {
 		//Crossing a Checkpoint
 		uint8_t currentCheckPoint = rostrum[0x10C0];
 		if (currentCheckPoint != myCheckPoint) {
-			if (currentCheckPoint - myCheckPoint < -20) { //Check for Crossing Start //Need to make not necessary soon
-				myScore.checkPointCrossing(1);
+			if (currentCheckPoint - myCheckPoint > 20) { //Check for Crossing Start Backwards
+				myScore.checkPointCrossing(-1);
 			}
 			else {
 				myScore.checkPointCrossing(currentCheckPoint - myCheckPoint);

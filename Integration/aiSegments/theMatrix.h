@@ -34,15 +34,15 @@ private:
 	std::uniform_real_distribution<float> weightRange{ -0.5, 0.5 };
 
 
-	float buttonBiasMax = 0.0001; //Keep the Bias for Buttons Low
+	float buttonBiasMax = 0.001; //Keep the Bias for Buttons Low
 
 
 	std::vector<int> recentSelectionHistory;
 
 
-	void convertTo16(); //Conversion From 32x32 to 16x16
-	void convertTo8();	//Conversion From 16x16 to 8x8
-	void convertTo4();	//Conversion From 8x8 to 8x4
+	void convertTo16(); //Conversion From 32x32 to 16x16 (needs added activation)
+	void convertTo8();	//Conversion From 16x16 to 8x8 (needs added activation)
+	void convertTo4();	//Conversion From 8x8 to 8x4 (needs added activation)
 	void convertTo3();	//Conversion From 8x4 to 8x3
 
 	int choice();
