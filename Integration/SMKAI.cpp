@@ -27,6 +27,9 @@ int main(int argc, char* argv[]) {
     int AID = 0;
     if (manyAI) {
         AID = std::stoi(argv[1]); //Gemini
+        if (argc >= 2) {
+            mutate::setMutate(std::stoi(argv[2]));
+        }
     }
     else {
         double tempRate;
@@ -194,6 +197,7 @@ int main(int argc, char* argv[]) {
             while (SDL_PollEvent(&e)) {
                 if (e.type == SDL_QUIT) {
                     run = false; // Gracefully quit if user clicks the X button
+                    theAIgorithm.closeLog(); //User Added to Ensure Proper Log Closing
                 }
             }
         } //- Gemini

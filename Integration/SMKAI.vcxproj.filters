@@ -19,6 +19,12 @@
     <Filter Include="Source Files\aiSegments">
       <UniqueIdentifier>{a0b60706-f896-4616-b533-3a633f3fded3}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Database">
+      <UniqueIdentifier>{a90c3c3e-5840-4c92-b183-5fc1f73caeb5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Database">
+      <UniqueIdentifier>{0d8da19f-f6c4-458b-a52c-7b7ddd0f0b0e}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="buttons.h">
@@ -38,6 +44,9 @@
     </ClInclude>
     <ClInclude Include="aiSegments\theMatrix.h">
       <Filter>Header Files\aiSegments</Filter>
+    </ClInclude>
+    <ClInclude Include="Database\CsvLogger.h">
+      <Filter>Header Files\Database</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -64,6 +73,9 @@
     </ClCompile>
     <ClCompile Include="aiSegments\theMatrix.cpp">
       <Filter>Source Files\aiSegments</Filter>
+    </ClCompile>
+    <ClCompile Include="Database\CsvLogger.cpp">
+      <Filter>Source Files\Database</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

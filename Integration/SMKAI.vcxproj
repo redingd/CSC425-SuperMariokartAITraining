@@ -126,6 +126,8 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -142,6 +144,7 @@
     <ClInclude Include="aiSegments\scoring.h" />
     <ClInclude Include="aiSegments\theMatrix.h" />
     <ClInclude Include="buttons.h" />
+    <ClInclude Include="Database\CsvLogger.h" />
     <ClInclude Include="libretroAccess.h" />
     <ClInclude Include="mutate.h" />
   </ItemGroup>
@@ -150,6 +153,7 @@
     <ClCompile Include="aiSegments\scoring.cpp" />
     <ClCompile Include="aiSegments\theMatrix.cpp" />
     <ClCompile Include="buttons.cpp" />
+    <ClCompile Include="Database\CsvLogger.cpp" />
     <ClCompile Include="libretroAccess.cpp" />
     <ClCompile Include="mutate.cpp" />
     <ClCompile Include="outdated.cpp" />
