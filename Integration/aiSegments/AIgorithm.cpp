@@ -6,6 +6,7 @@ using namespace std;
 AIgorithm::AIgorithm() {
 	numInRun = 0;
 	single = true;
+	CsvLogger::init(dataFile);
 }
 
 AIgorithm::AIgorithm(int num) {
@@ -91,7 +92,7 @@ void AIgorithm::updates(uint8_t* rostrum) {
 		//Crossing a Checkpoint
 		uint8_t currentCheckPoint = rostrum[0x10C0];
 		if (currentCheckPoint != myCheckPoint) {
-			if (currentCheckPoint - myCheckPoint < -20) { //Check for Crossing Start
+			if (currentCheckPoint - myCheckPoint < -20) { //Check for Crossing Start //Need to make not necessary soon
 				myScore.checkPointCrossing(1);
 			}
 			else {
@@ -127,12 +128,17 @@ void AIgorithm::aiFeedback(uint8_t* timer) {
 			" and my current score is: " << myScore.getScore() << "\t and scoring/second is: " << scorePerSec << "\n";
 	}
 	myNueralNetwork.updateWeights(howsGoin, scorePerSec);
+	scoreRate = scorePerSec;
 }
 
 bool AIgorithm::endMe() {
 	if (tooLongFlag) {
 		if (single) {
 			cout << "The AIgorithm Took Too Long" << endl;
+			CsvLogger::logRace(numInRun, track, totalScore, myScore.getScore(),
+				scoreRate, 600, lap, myNueralNetwork.getBiasWeights());
+			CsvLogger::close();
+			cout << "The AIgorithm's Race Has Been Logged and Saved" << endl;
 		}
 		else {
 			cout << "I'm AI " << numInRun <<
@@ -145,7 +151,11 @@ bool AIgorithm::endMe() {
 }
 
 string AIgorithm::getPrintOut() {
-	string printMe = "Final Score: " + to_string(myScore.getScore());
-	printMe += "\nFinal Weights and Bias: " + myNueralNetwork.getBiasWeights();
+	string printMe = "Track: " + to_string(track) + "\tTrack Score: " + to_string(myScore.getScore());
+	printMe += "\nTrack Weights and Bias: " + myNueralNetwork.getBiasWeights();
 	return printMe;
+}
+
+void AIgorithm::closeLog() {
+	CsvLogger::close();
 }

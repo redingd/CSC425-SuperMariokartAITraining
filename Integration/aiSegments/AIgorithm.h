@@ -7,6 +7,7 @@
 
 #include "scoring.h"
 #include "theMatrix.h"
+#include "../Database/CsvLogger.h"
 
 class AIgorithm {
 
@@ -16,6 +17,7 @@ private:
 	bool single;
 	theMatrix myNueralNetwork = theMatrix();
 	scoring myScore = scoring(); //may need to change to public, depends on if we can put the logic in ai or not
+	std::string dataFile = "Database/runData.csv"; //Filepathing for this apparently starts in the same folder as SMKAI.cpp
 
 
 	//0 = Main Menu When First Starting, 127 = Opening of Race, 133 = End of Race
@@ -26,6 +28,11 @@ private:
 	int myCheckPoint = 0;
 	int coins = 0;
 	int prevRaceScore = 0;
+	int track = 0;
+
+	//For Storage Sorting
+	double scoreRate = 0.0;
+	int totalScore = 0;
 
 
 public:
@@ -44,5 +51,7 @@ public:
 	void aiFeedback(uint8_t*); //Gemini mentioned
 	bool endMe();
 	std::string getPrintOut();
+
+	void closeLog();
 
 };
