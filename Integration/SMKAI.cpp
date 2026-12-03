@@ -25,6 +25,7 @@ int main(int argc, char* argv[]) {
     bool manyAI = argc > 1;
 
     int AID = 0;
+    double loopingRate;
     if (manyAI) {
         AID = std::stoi(argv[1]); //Gemini
         if (argc >= 2) {
@@ -36,6 +37,7 @@ int main(int argc, char* argv[]) {
         std::cout << std::endl << "Please enter in decimal form the mutation rate: ";
         std::cin >> tempRate;
         mutate::setMutate(tempRate);
+        loopingRate = tempRate;
 
         //Gemini -
         std::cin.clear();
@@ -60,6 +62,7 @@ int main(int argc, char* argv[]) {
     std::string rompath;
     int watchSpeed = 1;
     bool showGameplay = false;
+    bool loopMute = false;
     if (!manyAI) {
         std::cout << std::endl << "Enter the file path of the ROM here (.sfc or .smc):" << std::endl;
         getline(std::cin, rompath);
@@ -85,6 +88,11 @@ int main(int argc, char* argv[]) {
             std::cin >> watchSpeed;
         }
 
+        std::string loopAI;
+        std::cout << std::endl << "Would you like the AI to loop using different mutation rates? (y) (case sensitive):" << std::endl;
+        std::cin >> loopAI;
+        loopMute = (loopAI == "y");
+
         //Gemini -
         // NEW: Initialize video window if requested ---
         if (showGameplay) {
@@ -107,7 +115,12 @@ int main(int argc, char* argv[]) {
 
     // Tell Snes9x that Port 0 has a standard SNES Joypad connected
     retro_set_controller_port_device(0, RETRO_DEVICE_JOYPAD);
+    //- Gemini
 
+    bool userGood = true; //In Case User Closes Viewing Window
+loop_line_indent: //For This Only For Looping One Single AI Only
+
+    //Gemini -
     // 3. Reset Core
     snes.Reset();
     std::cout << "SNES Core Reset Successfully!\n";
@@ -198,6 +211,7 @@ int main(int argc, char* argv[]) {
                 if (e.type == SDL_QUIT) {
                     run = false; // Gracefully quit if user clicks the X button
                     theAIgorithm.closeLog(); //User Added to Ensure Proper Log Closing
+                    userGood = false;
                 }
             }
         } //- Gemini
@@ -253,6 +267,18 @@ int main(int argc, char* argv[]) {
             nextFrameTime += frameDuration;
         } //- Gemini
     }
+
+
+    if (loopMute && userGood) { //For Looping Single AI Using This Main Only
+        loopingRate -= 0.1;
+        if (loopingRate < 0) {
+            loopingRate += 1.0;
+        }
+        mutate::setMutate(loopingRate);
+        goto loop_line_indent;
+    }
+
+
 
     return 0;
 }
