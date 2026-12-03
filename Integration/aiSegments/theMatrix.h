@@ -56,5 +56,10 @@ public:
 	int process(const std::vector<float>&);
 	void updateWeights(int, double);
 	std::string getBiasWeights();
+	void setWeights(const std::vector<float>&, //l1
+		const std::vector<float>&, //l2
+		const std::vector<float>&, //l3
+		const std::vector<float>&, //out
+		const std::vector<float>&); //bias
 
 };

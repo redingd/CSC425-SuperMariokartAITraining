@@ -286,3 +286,18 @@ string theMatrix::getBiasWeights() {
 	}
 	return result;
 }
+
+
+void theMatrix::setWeights(const vector<float>& l1,
+	const vector<float>& l2,
+	const vector<float>& l3,
+	const vector<float>& out,
+	const vector<float>& bias) {
+	//Gemini -
+	if (l1.size() == toL1.size())             toL1 = l1;
+	if (l2.size() == toL2.size())             toL2 = l2;
+	if (l3.size() == toL3.size())             toL3 = l3;
+	if (out.size() == toOut.size())           toOut = out;
+	if (bias.size() == buttonBias.size())     buttonBias = bias;
+	//- Gemini
+}

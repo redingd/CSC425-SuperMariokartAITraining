@@ -7,6 +7,12 @@ AIgorithm::AIgorithm() {
 	numInRun = 0;
 	single = true;
 	CsvLogger::init(dataFile);
+	CsvLogger::SavedWeights best = CsvLogger::getBestWeights();
+	//Gemini -
+	if (best.valid) {
+		myNueralNetwork.setWeights(best.toL1, best.toL2, best.toL3, best.toOut, best.buttonBias);
+	}
+	//- Gemini
 }
 
 AIgorithm::AIgorithm(int num) {
