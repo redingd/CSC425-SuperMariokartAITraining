@@ -1,3 +1,4 @@
+//Gemini -
 #pragma once
 #include <string>
 #include <vector>
@@ -34,3 +35,4 @@ namespace CsvLogger {
     // Call once before main() exits
     void close();
 }
+//- Gemini
