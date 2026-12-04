@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <iostream>
 #include <string>
+#include <cmath>
 //For Mistakes and No Prev Data
 #include<random>
 #include<ctime>
@@ -39,15 +40,30 @@ private:
 
 	std::vector<int> recentSelectionHistory;
 
+	std::vector<float> recentW1View; //Gemini Suggested
+	std::vector<float> recentW2View;
+	std::vector<float> recentW3View;
+	std::vector<float> recentWOutView;
+
 
 	void convertTo16(); //Conversion From 32x32 to 16x16 (needs added activation)
 	void convertTo8();	//Conversion From 16x16 to 8x8 (needs added activation)
 	void convertTo4();	//Conversion From 8x8 to 8x4 (needs added activation)
 	void convertTo3();	//Conversion From 8x4 to 8x3
 
+	void addW1View(float, int); //Gmini Suggested
+	void addW2View(float, int);
+	void addW3View(float, int);
+	void addWOutView(float, int);
+
 	int choice();
 
-	void vectorUpdateWeights(std::vector<float>&, float, int);
+	void vectorUpdateWeights(std::vector<float>&, std::vector<float>&, float, int);
+
+	float doubleSigmoid(float);
+	float sigmoid(float); //Gemini Suggested
+
+	void clearWeightViews();
 
 public:
 
