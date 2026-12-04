@@ -1,4 +1,4 @@
-//Gemini -
+//Gemini
 #include "CsvLogger.h"
 #include <fstream>
 #include <sstream>
@@ -6,9 +6,11 @@
 #include <stdexcept>
 #include <algorithm>
 #include <vector>
+#include <unordered_map>
 
 namespace {
     std::string active_file_path;
+    constexpr size_t MAX_RUNS_PER_TRACK = 100;
 
     struct RaceRecord {
         int ai_id = 0;
@@ -25,7 +27,6 @@ namespace {
     std::string cleanWeightsString(std::string text) {
         std::replace(text.begin(), text.end(), '\n', ' ');
         std::replace(text.begin(), text.end(), '\r', ' ');
-        // Remove any accidental double quotes inside the text
         text.erase(std::remove(text.begin(), text.end(), '\"'), text.end());
         return text;
     }
@@ -34,7 +35,6 @@ namespace {
     bool parseCsvLine(const std::string& line, RaceRecord& out) {
         if (line.empty()) return false;
 
-        // Find the quoted weights field at the end (starts at first '"')
         size_t quoteStart = line.find('\"');
         std::string numericPart = (quoteStart != std::string::npos)
                                       ? line.substr(0, quoteStart)
@@ -216,8 +216,20 @@ namespace CsvLogger {
             return a.elapsed_sec < b.elapsed_sec;
         });
 
-        // 4. Write sorted records back to disk
-        writeAllRecords(records);
+        // 4. Keep only the top 100 runs per track_num
+        std::vector<RaceRecord> trimmedRecords;
+        trimmedRecords.reserve(records.size());
+        std::unordered_map<int, size_t> trackCounts;
+
+        for (const auto& rec : records) {
+            if (trackCounts[rec.track_num] < MAX_RUNS_PER_TRACK) {
+                trimmedRecords.push_back(rec);
+                trackCounts[rec.track_num]++;
+            }
+        }
+
+        // 5. Write sorted and trimmed records back to disk
+        writeAllRecords(trimmedRecords);
     }
 
     SavedWeights getBestWeights() {
@@ -236,4 +248,3 @@ namespace CsvLogger {
         // File handles are opened and flushed atomically per operation
     }
 }
-//- Gemini
