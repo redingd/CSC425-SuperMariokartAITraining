@@ -70,8 +70,19 @@ void scoring::completedLap(int place) { //Place is Stored as (Place - 1) * 2
     checkPointCrossing(1); //For Reduction
     checkPointCrossing(1); //For Passing
 }
-/*void scoring::completedRace()*/
-/*void scoring::failedRace()*/
+void scoring::completedRace(int place) {
+    completedLap(place);
+    if (place > 7) {
+        failedRace(place);
+    }
+    else {
+        score += 100;
+    }
+}
+void scoring::failedRace(int place) {
+    checkPointCrossing(-1);
+    score -= 100;
+}
 void scoring::overallStandings(int points) { //Heavily Incentivises Passing a Race
     score += points * 10; //Better Placing in Earlier Races Increases Score Much More
     if (points - pastPoints == 9) { //Bonus for Placing First in this Race

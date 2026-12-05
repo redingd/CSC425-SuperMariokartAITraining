@@ -27,9 +27,9 @@ public:
 
     void checkPointCrossing(int);
     void completedLap(int);
-    //void completedRace();
+    void completedRace(int);
     //Call if Failed a Race (Does Not Affect Current Run Learning)
-    //void failedRace();
+    void failedRace(int);
     //Call if Passed a Race (Does Not Affect Current Run Learning)
     void overallStandings(int);
 

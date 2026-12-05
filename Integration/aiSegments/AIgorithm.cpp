@@ -3,6 +3,22 @@
 using namespace std;
 
 
+//private
+
+void AIgorithm::trackCompleted(uint8_t* ramem) {
+	uint8_t minutes = ramem[0x0104];
+	uint8_t untrueSeconds = ramem[0x0102]; //Every tenth second counts as 16 instead of 10 (1 is 1 ... 9 is 9)
+	int trueSeconds = untrueSeconds / 16 * 10 + untrueSeconds % 16;
+	trackTime = minutes * 60 + trueSeconds;
+	int finalPlace = ramem[0x1040];
+	myScore.completedRace(finalPlace);
+	track++;
+}
+
+
+
+//public
+
 AIgorithm::AIgorithm() {
 	numInRun = 0;
 	single = true;
@@ -37,14 +53,21 @@ bool AIgorithm::inARace(uint8_t* raceFinder) {
 			lap = 0;
 			return true;
 		}
-		else if (raceState == 132) { //When Race Ends
+		else if (raceState == 132 && currentState > raceState) { //When Race Ends
 			raceState = currentState;
 			//Need Update Pass/Fail Race Function
 			return false;
 		}
-		raceState = currentState;
-		lap++;
-		myScore.completedLap(raceFinder[0x1040]);
+		else if (raceState < currentState) {
+			raceState = currentState;
+			lap++;
+			myScore.completedLap(raceFinder[0x1040]);
+		}
+		else {
+			raceState = currentState;
+			lap--;
+			myScore.checkPointCrossing(-1);
+		}
 	}
 	return !(raceState == 0 || raceState == 133); //Not Open Menu or Autopilot
 }
@@ -66,6 +89,9 @@ void AIgorithm::updates(uint8_t* rostrum) {
 		//Took Too Long Check
 		if (smallerTimerA == 153 && smallerTimerB == 153 && seconds == 89 && minutes == 9) {
 			tooLongFlag = true;
+		}
+		if (rostrum[0x0154] == 0) {
+			noLivesFlag = true;
 		}
 
 		//Change of Coins
@@ -153,6 +179,20 @@ bool AIgorithm::endMe() {
 				"and I took too long" << endl;
 		}
 		cout << getPrintOut() << endl;
+		return true;
+	}
+	if (noLivesFlag) {
+		if (single) {
+			cout << "The AIgorithm Ran Out of Lives" << endl;
+			CsvLogger::logRace(numInRun, track, totalScore, myScore.getScore(),
+				scoreRate, trackTime, lap, myNueralNetwork.getBiasWeights());
+			CsvLogger::close();
+			cout << "The AIgorithm's Race Has Been Logged and Saved" << endl;
+		}
+		else {
+			cout << "I'm AI " << numInRun <<
+				"and I Ran Out of Lives" << endl;
+		}
 		return true;
 	}
 	return false;

@@ -24,15 +24,22 @@ private:
 	int raceState = 0;
 	//Active Race Values
 	bool tooLongFlag = false;
+	bool noLivesFlag = false;
 	int lap = 0;
 	int myCheckPoint = 0;
 	int coins = 0;
 	int prevRaceScore = 0;
 	int track = 0;
+	int trackTime; //sec
 
 	//For Storage Sorting
 	double scoreRate = 0.0;
 	int totalScore = 0;
+
+
+	//Only Needed By AIgorithm
+	void trackCompleted(uint8_t*);
+
 
 
 public:
