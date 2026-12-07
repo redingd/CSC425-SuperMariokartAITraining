@@ -30,6 +30,7 @@ A legally obtained ROM of Super Mariokart for the SNES.
 The SNES9x GitHub repository, built off of the original SNES9x emulator, is needed to run the program.
 
   Repository link: https://github.com/snes9xgit/snes9x
+  
   Original emulator download link: https://www.emulator-zone.com/snes/snes9x
 
 ## Resources Used for Research/Reference
