@@ -33,6 +33,10 @@ The SNES9x GitHub repository, built off of the original SNES9x emulator, is need
   
   Original emulator download link: https://www.emulator-zone.com/snes/snes9x
 
+ Visual Studio 2022 is needed to run the program.
+
+  Download link: https://visualstudio.microsoft.com/vs/older-downloads/#visual-studio-2022-and-other-products
+
 ## Resources Used for Research/Reference
 Google Gemini chatbot was used to help plan the project; we used it to lay out steps and different approaches we could take to building our AI.
 
